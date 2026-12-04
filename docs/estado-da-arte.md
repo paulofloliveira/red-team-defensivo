@@ -51,7 +51,7 @@ Fontes: [OWASP WSTG, capítulo de relatório](https://owasp.org/www-project-web-
 | Quadro compartilhado entre agentes | `quadro-da-rodada.md` (novo na v0.4-beta) | atende |
 | Achado autossuficiente e reteste | formato do achado e campo "Rodada anterior" | atende |
 | Fechamento junto com quem defende | o dono recebe o plano de correção | parcial: falta um roteiro de conversa de fechamento |
-| Validador separado para confirmar achados | o compilador só deduplica | **falta**: vale criar um papel que tenta derrubar cada achado antes da nota |
+| Validador separado para confirmar achados | papel `caio`, entre a `lia` e o fechamento (novo na v0.5-beta) | atende |
 | Base em inteligência de ameaças | não há | fora do escopo (o método é defensivo e só observa) |
 | Ataque real em produção | proibido | fora do escopo, de propósito |
 

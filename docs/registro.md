@@ -2,6 +2,14 @@
 
 Entradas novas no topo. Nunca apagar nem reescrever entrada antiga.
 
+## 03/12/2026 05:05 · Claude Fable 5.2 (Anthropic) · branch `claude/antes-de-publicar`
+
+- **Pedido:** incluir quatro itens antes de publicar: a regra de não abrir `.env` nos adaptadores que não tinham, o papel validador, um exemplo de rodada fictícia e um `SECURITY.md`.
+- **O que mudou:** nova persona `caio` (validador) e bloco "Validador e arquivos de segredo" no núcleo e nos quatro adaptadores, com a ordem do pipeline atualizada; regra do `.env` nos adaptadores de Codex, Gemini e modelos locais; pasta `exemplos/rodada-ficticia/` com quadro, dois relatórios individuais, validação e relatório final; `SECURITY.md`; o modelo do relatório ganhou a seção "Derrubados na validação" e o cartão do validador; versão passa a `v0.5-beta`.
+- **Conferido:** o bloco novo está nos cinco prompts; os números do exemplo batem com os do modelo em HTML (seis achados, nota 7,0, um derrubado); busca por dado pessoal sem resultado.
+- **Não conferido:** o relatório em HTML não foi aberto num navegador por quem escreveu; nenhuma rodada real foi feita com o validador.
+- **Pendente:** revisão cruzada pelo ChatGPT Codex; tag `v0.5-beta` depois do merge; tornar o repositório público depende da decisão do dono.
+
 ## 03/12/2026 04:40 · Claude Fable 5.2 (Anthropic) · branch `main` (primeiro commit deste repositório)
 
 - **Pedido:** preparar um repositório novo, só com a versão limpa, para publicação.

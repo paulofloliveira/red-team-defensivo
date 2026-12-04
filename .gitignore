@@ -38,3 +38,6 @@ desktop.ini
 .idea/
 *.swp
 *.swo
+
+# Exemplo fictício: o único lugar onde arquivos de rodada entram no repositório
+!exemplos/**
