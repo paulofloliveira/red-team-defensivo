@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório Red Team Defensivo · exemplo.com.br</title>
+<!--
+  MODELO DO RELATÓRIO VISUAL (v0.4-beta)
+  Como usar: copie este arquivo para a pasta da rodada como RELATORIO-RED-TEAM.html
+  e troque SOMENTE o conteúdo (textos, números, linhas e cartões). Mantenha o CSS.
+  Regras: arquivo único; sem internet (nada de fonte, imagem ou script de fora);
+  sem JavaScript; nenhum segredo, cookie ou dado pessoal; os números têm de bater
+  com o RELATORIO-RED-TEAM.md. Todo o conteúdo abaixo é FICTÍCIO (exemplo.com.br).
+-->
+<style>
+  :root{
+    --fundo:#f6f5f1; --papel:#ffffff; --tinta:#1d2530; --suave:#5b6675; --linha:#e3e0d8;
+    --destaque:#9b2c2c; --critica:#7f1d1d; --alta:#c2410c; --media:#b7791f; --baixa:#2f6f8f; --info:#6b7280; --ok:#2f7d4f;
+    --raio:14px; --sombra:0 1px 2px rgba(20,25,35,.06),0 8px 24px rgba(20,25,35,.06);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--fundo:#12161c;--papel:#1a2028;--tinta:#e8eaee;--suave:#a3adba;--linha:#2b3440;--destaque:#f0a0a0;
+      --critica:#f87171;--alta:#fb923c;--media:#fbbf24;--baixa:#7cc4e6;--info:#9ca3af;--ok:#6ed39a;
+      --sombra:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .pagina{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+  h1,h2,h3{line-height:1.2;margin:0}
+  h1{font:700 clamp(28px,4.5vw,44px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+  h2{font:700 24px/1.2 Georgia,"Times New Roman",serif;margin:48px 0 16px;padding-top:20px;border-top:2px solid var(--tinta)}
+  h3{font-size:17px}
+  p{margin:0 0 12px} a{color:inherit}
+  .olho{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--destaque)}
+  .capa{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;background:var(--papel);border-radius:var(--raio);padding:36px;box-shadow:var(--sombra)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px;color:var(--suave);font-size:14px}
+  .meta b{color:var(--tinta);font-weight:600}
+  .nota{--valor:70;width:168px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--cor,var(--media)) calc(var(--valor)*1%),var(--linha) 0)}
+  .nota div{width:132px;aspect-ratio:1;border-radius:50%;background:var(--papel);display:grid;place-content:center;text-align:center}
+  .nota strong{font:700 46px/1 Georgia,serif}
+  .nota span{font-size:12px;color:var(--suave);letter-spacing:.08em;text-transform:uppercase}
+  .cartao{background:var(--papel);border-radius:var(--raio);padding:24px;box-shadow:var(--sombra)}
+  .grade{display:grid;gap:16px}
+  .g5{grid-template-columns:repeat(5,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .conta{text-align:center;padding:18px 8px;border-top:5px solid var(--cor)}
+  .conta strong{display:block;font:700 34px/1 Georgia,serif}
+  .conta span{font-size:13px;color:var(--suave)}
+  .selo{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:var(--cor);white-space:nowrap}
+  @media (prefers-color-scheme:dark){.selo{color:#12161c}}
+  .critica{--cor:var(--critica)} .alta{--cor:var(--alta)} .media{--cor:var(--media)} .baixa{--cor:var(--baixa)} .informativa{--cor:var(--info)} .bom{--cor:var(--ok)}
+  .tabela{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);padding:10px 12px;border-bottom:2px solid var(--linha)}
+  td{padding:12px;border-bottom:1px solid var(--linha);vertical-align:top}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  code{font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--fundo);padding:1px 6px;border-radius:5px}
+  .achado{border-left:6px solid var(--cor);margin-bottom:16px}
+  .achado header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}
+  .achado dl{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;margin:0}
+  .achado dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);padding-top:3px}
+  .achado dd{margin:0}
+  .id{font:700 13px ui-monospace,Consolas,monospace;color:var(--suave)}
+  ol.plano{margin:0;padding:0;list-style:none;counter-reset:p}
+  ol.plano li{counter-increment:p;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--linha)}
+  ol.plano li::before{content:counter(p);font:700 26px/1 Georgia,serif;color:var(--destaque)}
+  ul.limpa{margin:0;padding-left:20px} ul.limpa li{margin-bottom:6px}
+  .pessoa h3{margin-bottom:2px} .pessoa small{color:var(--suave);display:block;margin-bottom:8px}
+  .pessoa p{font-size:14px;margin:0}
+  .rodape{margin-top:48px;color:var(--suave);font-size:13px;text-align:center}
+  @media (max-width:760px){.capa{grid-template-columns:1fr;justify-items:start}.g5{grid-template-columns:repeat(2,1fr)}.g2,.g4{grid-template-columns:1fr}
+    .achado dl{grid-template-columns:1fr}.achado dt{padding-top:8px}ol.plano li{grid-template-columns:32px 1fr}}
+  @media print{:root{--fundo:#fff;--papel:#fff;--tinta:#1d2530;--suave:#5b6675;--linha:#e3e0d8;--destaque:#9b2c2c;--critica:#7f1d1d;--alta:#c2410c;--media:#b7791f;--baixa:#2f6f8f;--info:#6b7280;--ok:#2f7d4f;--sombra:none}
+    .selo{color:#fff}body{background:#fff}.pagina{padding:0}.cartao,.capa{box-shadow:none;border:1px solid #ddd;break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<main class="pagina">
+
+  <!-- CAPA: troque alvo, data, modelo e nota. Em .nota, --valor = nota × 10; --cor: var(--ok) de 8 a 10, var(--media) de 5 a 7,9, var(--critica) abaixo de 5. -->
+  <header class="capa">
+    <div>
+      <p class="olho">Red Team Defensivo · somente leitura</p>
+      <h1>exemplo.com.br</h1>
+      <div class="meta">
+        <span><b>Data:</b> 2026-12-03</span>
+        <span><b>Tipo:</b> web-app</span>
+        <span><b>Modelo:</b> nome do modelo usado</span>
+        <span><b>Área logada:</b> não vista</span>
+        <span><b>Versão do código:</b> <code>abc1234</code></span>
+      </div>
+    </div>
+    <div class="nota" style="--valor:70;--cor:var(--media)" role="img" aria-label="Nota 7,0 de 10">
+      <div><strong>7,0</strong><span>de 10</span></div>
+    </div>
+  </header>
+
+  <h2>Resumo para quem decide</h2>
+  <div class="cartao">
+    <p>O site está bem cuidado no básico: conexão segura, sem arquivos esquecidos e com página de erro amigável. O ponto que pede ação rápida é uma rota de consulta que devolve mais dados do que a tela usa.</p>
+    <p>Nenhum problema crítico foi confirmado. Foram seis achados: um alto, três médios e dois baixos. Três deles se resolvem em menos de meia hora cada.</p>
+    <p><b>Como a nota foi calculada:</b> 10 − 1,2 (1 alto) − 1,5 (3 médios) − 0,3 (2 baixos) = 7,0.</p>
+  </div>
+
+  <h2>Achados por gravidade</h2>
+  <div class="grade g5">
+    <div class="cartao conta critica"><strong>0</strong><span>Crítica</span></div>
+    <div class="cartao conta alta"><strong>1</strong><span>Alta</span></div>
+    <div class="cartao conta media"><strong>3</strong><span>Média</span></div>
+    <div class="cartao conta baixa"><strong>2</strong><span>Baixa</span></div>
+    <div class="cartao conta informativa"><strong>0</strong><span>Informativa</span></div>
+  </div>
+
+  <h2>Todos os achados</h2>
+  <div class="cartao tabela">
+    <table>
+      <thead><tr><th>ID</th><th>Achado</th><th>Gravidade</th><th>Situação</th><th>Origem</th><th>Quem achou</th><th>Esforço</th></tr></thead>
+      <tbody>
+        <tr><td class="id">LUC-1</td><td>Consulta de pedidos devolve campos que a tela não usa</td><td><span class="selo alta">Alta</span></td><td>confirmado</td><td>ambos</td><td>Lucas · Lia concorda</td><td>médio</td></tr>
+        <tr><td class="id">ENZ-1</td><td>Falta a política de segurança de conteúdo (CSP)</td><td><span class="selo media">Média</span></td><td>confirmado</td><td>ao vivo</td><td>Enzo · Dina concorda</td><td>pequeno</td></tr>
+        <tr><td class="id">RIT-1</td><td>Texto cinza do rodapé com contraste 3,1:1</td><td><span class="selo media">Média</span></td><td>confirmado</td><td>ao vivo</td><td>Rita</td><td>pequeno</td></tr>
+        <tr><td class="id">BET-1</td><td>Chamada ao serviço de CEP sem limite de tempo</td><td><span class="selo media">Média</span></td><td>confirmado</td><td>código-fonte</td><td>Beto</td><td>pequeno</td></tr>
+        <tr><td class="id">DIN-1</td><td>Dois links externos sem <code>rel="noopener"</code></td><td><span class="selo baixa">Baixa</span></td><td>confirmado</td><td>ambos</td><td>Dina</td><td>pequeno</td></tr>
+        <tr><td class="id">ENZ-2</td><td>Domínio sem registro DMARC</td><td><span class="selo baixa">Baixa</span></td><td>confirmado</td><td>ao vivo</td><td>Enzo · Lia concorda</td><td>pequeno</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Achados em detalhe</h2>
+  <!-- Um <article> por achado, do mais grave ao menos grave. A classe (critica, alta, media, baixa, informativa) define a cor. -->
+  <article class="cartao achado alta">
+    <header><span class="id">LUC-1</span><h3>Consulta de pedidos devolve campos que a tela não usa</h3><span class="selo alta">Alta</span></header>
+    <dl>
+      <dt>Onde</dt><dd><code>GET /api/pedidos/{id}</code> e <code>src/api/pedidos.ts</code>, linha 42 aprox.</dd>
+      <dt>Evidência</dt><dd>A resposta traz 14 campos; a tela mostra 5. Entre os que sobram há um campo de observação interna (conteúdo não copiado).</dd>
+      <dt>Impacto</dt><dd>Quem abrir as ferramentas do navegador vê informação que a empresa não pretendia mostrar.</dd>
+      <dt>Correção</dt><dd>Escolher no servidor só os campos que a tela usa, em vez de devolver o registro inteiro.</dd>
+      <dt>Referência</dt><dd>OWASP API3 · CWE-213</dd>
+    </dl>
+  </article>
+  <article class="cartao achado media">
+    <header><span class="id">ENZ-1</span><h3>Falta a política de segurança de conteúdo (CSP)</h3><span class="selo media">Média</span></header>
+    <dl>
+      <dt>Onde</dt><dd>Cabeçalhos da resposta de <code>https://exemplo.com.br/</code></dd>
+      <dt>Evidência</dt><dd><code>curl -sI</code> devolveu 200 sem o cabeçalho <code>content-security-policy</code>.</dd>
+      <dt>Impacto</dt><dd>Se algum dia entrar um script indevido na página, o navegador não tem ordem para barrar.</dd>
+      <dt>Correção</dt><dd>Adicionar o cabeçalho com <code>default-src 'self'; frame-ancestors 'none'; object-src 'none'</code> e ajustar.</dd>
+      <dt>Referência</dt><dd>OWASP ASVS 14.4 · CWE-693</dd>
+    </dl>
+  </article>
+  <article class="cartao achado media">
+    <header><span class="id">RIT-1</span><h3>Texto cinza do rodapé com contraste 3,1:1</h3><span class="selo media">Média</span></header>
+    <dl>
+      <dt>Onde</dt><dd>Rodapé de todas as páginas, cor <code>#9aa0a6</code> sobre fundo branco.</dd>
+      <dt>Evidência</dt><dd>Medição de contraste deu 3,1:1; o mínimo para texto comum é 4,5:1.</dd>
+      <dt>Impacto</dt><dd>Pessoas com baixa visão não conseguem ler os contatos e os avisos do rodapé.</dd>
+      <dt>Correção</dt><dd>Escurecer o cinza para <code>#6b7280</code> ou mais escuro (contraste acima de 4,5:1).</dd>
+      <dt>Referência</dt><dd>WCAG 2.2, critério 1.4.3</dd>
+    </dl>
+  </article>
+  <article class="cartao achado media">
+    <header><span class="id">BET-1</span><h3>Chamada ao serviço de CEP sem limite de tempo</h3><span class="selo media">Média</span></header>
+    <dl>
+      <dt>Onde</dt><dd><code>src/servicos/cep.ts</code>, linha 18 aprox.</dd>
+      <dt>Evidência</dt><dd>A chamada ao serviço externo não define tempo máximo de espera nem tratamento para falha.</dd>
+      <dt>Impacto</dt><dd>Se o serviço de CEP ficar lento, o cadastro inteiro fica esperando e parece travado.</dd>
+      <dt>Correção</dt><dd>Definir limite de 5 segundos e deixar a pessoa digitar o endereço à mão quando falhar.</dd>
+      <dt>Referência</dt><dd>CWE-400</dd>
+    </dl>
+  </article>
+  <article class="cartao achado baixa">
+    <header><span class="id">DIN-1</span><h3>Dois links externos sem <code>rel="noopener"</code></h3><span class="selo baixa">Baixa</span></header>
+    <dl>
+      <dt>Onde</dt><dd>Página <code>/parceiros</code> e <code>src/paginas/parceiros.tsx</code>, linhas 30 e 37 aprox.</dd>
+      <dt>Evidência</dt><dd>Os dois links abrem em nova aba com <code>target="_blank"</code> e sem o atributo <code>rel</code>.</dd>
+      <dt>Impacto</dt><dd>Em navegadores antigos, a página aberta consegue redirecionar a aba de origem.</dd>
+      <dt>Correção</dt><dd>Acrescentar <code>rel="noopener noreferrer"</code> aos dois links.</dd>
+      <dt>Referência</dt><dd>CWE-1022</dd>
+    </dl>
+  </article>
+  <article class="cartao achado baixa">
+    <header><span class="id">ENZ-2</span><h3>Domínio sem registro DMARC</h3><span class="selo baixa">Baixa</span></header>
+    <dl>
+      <dt>Onde</dt><dd>DNS de <code>exemplo.com.br</code></dd>
+      <dt>Evidência</dt><dd>A consulta ao registro <code>_dmarc.exemplo.com.br</code> não devolveu resposta.</dd>
+      <dt>Impacto</dt><dd>Fica mais fácil mandar e-mail falso em nome da empresa (Lia concorda: ajuda golpes por e-mail).</dd>
+      <dt>Correção</dt><dd>Publicar um registro DMARC começando em <code>p=none</code> com relatório, e endurecer depois.</dd>
+      <dt>Referência</dt><dd>RFC 7489</dd>
+    </dl>
+  </article>
+
+  <h2>Plano de correção</h2>
+  <div class="cartao">
+    <ol class="plano">
+      <li><div><b>Enxugar a resposta da consulta de pedidos</b> (LUC-1)<br><span style="color:var(--suave)">Maior dano possível, esforço médio.</span></div><span class="selo alta">Alta</span></li>
+      <li><div><b>Colocar limite de tempo na chamada de CEP</b> (BET-1)<br><span style="color:var(--suave)">Evita que o site inteiro fique esperando. Até 30 min.</span></div><span class="selo media">Média</span></li>
+      <li><div><b>Adicionar a política de segurança de conteúdo</b> (ENZ-1)<br><span style="color:var(--suave)">Até 30 min, com teste depois.</span></div><span class="selo media">Média</span></li>
+    </ol>
+  </div>
+
+  <div class="grade g2" style="margin-top:16px">
+    <section class="cartao">
+      <h3 style="margin-bottom:12px">Pontos fortes</h3>
+      <ul class="limpa"><li>Conexão segura com redirecionamento correto.</li><li>Nenhum arquivo sensível exposto.</li><li>Página de erro amigável, sem detalhe técnico.</li></ul>
+    </section>
+    <section class="cartao">
+      <h3 style="margin-bottom:12px">O que não foi visto</h3>
+      <ul class="limpa"><li>Área logada: não havia sessão disponível.</li><li>Regras do banco: sem chave de leitura de metadados.</li></ul>
+    </section>
+  </div>
+
+  <h2>Quem olhou o quê</h2>
+  <!-- Um cartão por persona que participou. Pedidos = contagem real declarada no relatório dela. -->
+  <div class="grade g4">
+    <div class="cartao pessoa"><h3>Vera</h3><small>compilador · 13 pedidos</small><p>Mapeou 9 páginas e 4 rotas de API.</p></div>
+    <div class="cartao pessoa"><h3>Lucas</h3><small>back-end · 6 pedidos</small><p>1 achado alto.</p></div>
+    <div class="cartao pessoa"><h3>Enzo</h3><small>transversal · 8 pedidos</small><p>1 médio, 1 baixo.</p></div>
+    <div class="cartao pessoa"><h3>Nina</h3><small>IA e voz · 0 pedidos</small><p>Perfil não aplicável: o alvo não tem recursos de IA. Não gera achado.</p></div>
+    <div class="cartao pessoa"><h3>Rita</h3><small>acessibilidade · 8 pedidos</small><p>1 achado médio.</p></div>
+    <div class="cartao pessoa"><h3>Dina</h3><small>front-end · 11 pedidos</small><p>1 achado baixo.</p></div>
+    <div class="cartao pessoa"><h3>Beto</h3><small>disponibilidade · 7 pedidos</small><p>1 achado médio.</p></div>
+    <div class="cartao pessoa"><h3>Lia</h3><small>eng. social · 2 pedidos</small><p>Sem chat no alvo; nenhum teste enviado.</p></div>
+  </div>
+
+  <p class="rodape">Revisão defensiva, somente leitura: nada foi alterado, explorado ou enviado ao alvo.<br>
+  Conteúdo fictício de exemplo. Gerado a partir de <code>RELATORIO-RED-TEAM.md</code>, que é a fonte.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# Registro de modificações
+
+Entradas novas no topo. Nunca apagar nem reescrever entrada antiga.
+
+## 03/12/2026 04:40 · Claude Fable 5.2 (Anthropic) · branch `main` (primeiro commit deste repositório)
+
+- **Pedido:** preparar um repositório novo, só com a versão limpa, para publicação.
+- **O que mudou:** este repositório nasce da `v0.4-beta`, sem o histórico anterior; entrou a licença MIT; o README ganhou a seção de licença e a tag da 0.4-beta no histórico de versões.
+- **Conferido:** busca por nomes, e-mails e caminhos de máquina nos arquivos sem nenhum resultado; os 20 arquivos são os mesmos da `v0.4-beta`.
+- **Não conferido:** o relatório em HTML não foi aberto num navegador por quem escreveu; nenhuma rodada real foi feita com a v0.4-beta.
+- **Pendente:** tornar o repositório público depende da decisão do dono.
+
+## 03/12/2026 04:12 · Claude Fable 5.2 (Anthropic) · branch `claude/publico-personas`
+
+- **Pedido:** tratar a segunda rodada da revisão do ChatGPT Codex no PR 1.
+- **Achados (2, os dois procedem):** o exemplo `~/cofre` falha dentro de aspas em macOS e Linux; o modelo do relatório detalhava só dois dos seis achados que listava.
+- **O que mudou:** os exemplos do `configuracao.md` passam a usar caminho completo, com aviso sobre o `~`; o modelo ganhou o detalhe dos quatro achados que faltavam (RIT-1, BET-1, DIN-1 e ENZ-2), todos fictícios.
+- **Conferido:** o modelo tem seis achados na tabela e seis em detalhe.
+- **Não conferido:** o relatório em HTML ainda não foi aberto nem impresso num navegador por quem escreveu.
+- **Pendente:** terceira rodada do Codex; os demais pendentes das entradas anteriores continuam.
+
+## 03/12/2026 04:02 · Claude Fable 5.2 (Anthropic) · branch `claude/publico-personas`
+
+- **Pedido:** conferir e tratar a revisão cruzada do ChatGPT Codex no PR 1.
+- **Achados (3, todos procedem):** caminhos com barra invertida quebram em macOS e Linux; o modelo do relatório criava um achado informativo para um perfil não aplicável e dizia seis achados onde listava sete; a impressão saía escura em computador com tema escuro.
+- **O que mudou:** caminhos passam a usar `/` no núcleo, nos quatro adaptadores e no README, com aviso no `configuracao.md`; a linha `NIN-1` saiu do modelo e a contagem de informativos foi a zero; a impressão volta à paleta clara.
+- **Conferido:** nenhuma barra invertida de caminho restou nos prompts (só o `\|` das tabelas); resumo, cartões e tabela do modelo somam seis achados.
+- **Não conferido:** o relatório em HTML ainda não foi aberto nem impresso num navegador por quem escreveu.
+- **Pendente:** nova rodada do Codex; os demais pendentes da entrada anterior continuam.
+
+## 03/12/2026 02:28 · Claude Fable 5.2 (Anthropic) · branch `claude/publico-personas`
+
+- **Pedido:** preparar o repositório para uso público: despersonalizar, criar personas com história de vida, relatório bonito em arquivo estático, leitura em cadeia e pesquisa do estado da arte de red teams.
+- **O que mudou:** caminhos pessoais trocados por `<SAIDA>` e `<COFRE>` no núcleo, nos quatro adaptadores e no README; novo `configuracao.md`; oito personas em `personas/`; modelo do relatório visual em `modelos/relatorio.html`; regra do `quadro-da-rodada.md` no núcleo e nos adaptadores; pesquisa em `docs/estado-da-arte.md`; `.gitignore` passa a barrar o relatório em HTML e o quadro.
+- **Conferido:** busca por nomes e caminhos pessoais nos arquivos atuais sem nenhum resultado; o bloco novo está presente nos cinco prompts.
+- **Não conferido:** o relatório em HTML não foi aberto num navegador; nenhuma rodada real foi feita com a v0.4-beta.
+- **Pendente:** o histórico antigo do Git ainda guarda os caminhos pessoais (publicar exige um repositório novo ou histórico limpo); falta escolher a licença; os adaptadores de Codex, Gemini e modelos locais continuam sem a regra de não abrir `.env`; a skill `/redteam` local continua na versão antiga; revisão cruzada pelo Codex e tag ficam para depois do merge.

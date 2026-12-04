@@ -1,0 +1,40 @@
+# Segredos, credenciais e sessões (NUNCA commitar)
+.env
+.env.*
+*.env
+*.xml
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.cer
+sessoes/
+senhas/
+caixa-segredos/
+
+# Relatórios e artefatos de rodadas reais (manter apenas localmente)
+RELATORIO-*.md
+RELATORIO-*.html
+quadro-da-rodada.md
+rodadas/
+PANORAMA-*.md
+impressoes-*.md
+mapa-do-alvo.md
+pedido.md
+ordem.md
+andamento.md
+
+# Pastas temporárias de execução dos perfis
+redteam-tmp-*/
+tmp/
+temp/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
