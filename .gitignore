@@ -20,6 +20,7 @@ quadro-da-rodada.md
 rodadas/
 PANORAMA-*.md
 impressoes-*.md
+validacao.md
 mapa-do-alvo.md
 pedido.md
 ordem.md
@@ -38,3 +39,10 @@ desktop.ini
 .idea/
 *.swp
 *.swo
+
+# Exemplo fictício: só estes arquivos de rodada entram, e só dentro de exemplos/.
+# Os bloqueios de segredo acima continuam valendo em qualquer pasta.
+!exemplos/**/RELATORIO-*.md
+!exemplos/**/quadro-da-rodada.md
+!exemplos/**/impressoes-*.md
+!exemplos/**/validacao.md

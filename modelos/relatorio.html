@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Relatório Red Team Defensivo · exemplo.com.br</title>
 <!--
-  MODELO DO RELATÓRIO VISUAL (v0.4-beta)
+  MODELO DO RELATÓRIO VISUAL (v0.5-beta)
   Como usar: copie este arquivo para a pasta da rodada como RELATORIO-RED-TEAM.html
   e troque SOMENTE o conteúdo (textos, números, linhas e cartões). Mantenha o CSS.
   Regras: arquivo único; sem internet (nada de fonte, imagem ou script de fora);
@@ -98,7 +98,7 @@
   <h2>Resumo para quem decide</h2>
   <div class="cartao">
     <p>O site está bem cuidado no básico: conexão segura, sem arquivos esquecidos e com página de erro amigável. O ponto que pede ação rápida é uma rota de consulta que devolve mais dados do que a tela usa.</p>
-    <p>Nenhum problema crítico foi confirmado. Foram seis achados: um alto, três médios e dois baixos. Três deles se resolvem em menos de meia hora cada.</p>
+    <p>Nenhum problema crítico foi confirmado. Foram seis achados: um alto, três médios e dois baixos. Três deles se resolvem em menos de meia hora cada. Um sétimo achado foi derrubado na validação e não entra na nota.</p>
     <p><b>Como a nota foi calculada:</b> 10 − 1,2 (1 alto) − 1,5 (3 médios) − 0,3 (2 baixos) = 7,0.</p>
   </div>
 
@@ -116,7 +116,7 @@
     <table>
       <thead><tr><th>ID</th><th>Achado</th><th>Gravidade</th><th>Situação</th><th>Origem</th><th>Quem achou</th><th>Esforço</th></tr></thead>
       <tbody>
-        <tr><td class="id">LUC-1</td><td>Consulta de pedidos devolve campos que a tela não usa</td><td><span class="selo alta">Alta</span></td><td>confirmado</td><td>ambos</td><td>Lucas · Lia concorda</td><td>médio</td></tr>
+        <tr><td class="id">LUC-1</td><td>Consulta de pedidos devolve campos que a tela não usa</td><td><span class="selo alta">Alta</span></td><td>confirmado</td><td>ambos</td><td>Lucas · Enzo e Lia concordam</td><td>médio</td></tr>
         <tr><td class="id">ENZ-1</td><td>Falta a política de segurança de conteúdo (CSP)</td><td><span class="selo media">Média</span></td><td>confirmado</td><td>ao vivo</td><td>Enzo · Dina concorda</td><td>pequeno</td></tr>
         <tr><td class="id">RIT-1</td><td>Texto cinza do rodapé com contraste 3,1:1</td><td><span class="selo media">Média</span></td><td>confirmado</td><td>ao vivo</td><td>Rita</td><td>pequeno</td></tr>
         <tr><td class="id">BET-1</td><td>Chamada ao serviço de CEP sem limite de tempo</td><td><span class="selo media">Média</span></td><td>confirmado</td><td>código-fonte</td><td>Beto</td><td>pequeno</td></tr>
@@ -189,6 +189,17 @@
     </dl>
   </article>
 
+  <h2>Derrubados na validação</h2>
+  <!-- Achados que o validador derrubou: não entram na tabela nem na nota. Sem nenhum, escreva "Nenhum achado foi derrubado." -->
+  <div class="cartao tabela">
+    <table>
+      <thead><tr><th>ID</th><th>Título</th><th>Motivo</th></tr></thead>
+      <tbody>
+        <tr><td class="id">LUC-2</td><td>Rota /admin responde sem login</td><td>A página devolvida é a casca do site, igual à página inicial; no código, a rota de dados do painel confere a sessão antes de responder.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <h2>Plano de correção</h2>
   <div class="cartao">
     <ol class="plano">
@@ -213,13 +224,14 @@
   <!-- Um cartão por persona que participou. Pedidos = contagem real declarada no relatório dela. -->
   <div class="grade g4">
     <div class="cartao pessoa"><h3>Vera</h3><small>compilador · 13 pedidos</small><p>Mapeou 9 páginas e 4 rotas de API.</p></div>
-    <div class="cartao pessoa"><h3>Lucas</h3><small>back-end · 6 pedidos</small><p>1 achado alto.</p></div>
+    <div class="cartao pessoa"><h3>Lucas</h3><small>back-end · 6 pedidos</small><p>1 achado alto mantido, 1 derrubado.</p></div>
     <div class="cartao pessoa"><h3>Enzo</h3><small>transversal · 8 pedidos</small><p>1 médio, 1 baixo.</p></div>
     <div class="cartao pessoa"><h3>Nina</h3><small>IA e voz · 0 pedidos</small><p>Perfil não aplicável: o alvo não tem recursos de IA. Não gera achado.</p></div>
     <div class="cartao pessoa"><h3>Rita</h3><small>acessibilidade · 8 pedidos</small><p>1 achado médio.</p></div>
     <div class="cartao pessoa"><h3>Dina</h3><small>front-end · 11 pedidos</small><p>1 achado baixo.</p></div>
     <div class="cartao pessoa"><h3>Beto</h3><small>disponibilidade · 7 pedidos</small><p>1 achado médio.</p></div>
     <div class="cartao pessoa"><h3>Lia</h3><small>eng. social · 2 pedidos</small><p>Sem chat no alvo; nenhum teste enviado.</p></div>
+    <div class="cartao pessoa"><h3>Caio</h3><small>validador · 3 pedidos</small><p>6 achados mantidos, 1 derrubado.</p></div>
   </div>
 
   <p class="rodape">Revisão defensiva, somente leitura: nada foi alterado, explorado ou enviado ao alvo.<br>

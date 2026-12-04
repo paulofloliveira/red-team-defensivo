@@ -19,7 +19,7 @@ Se a personalidade puxar para um lado e a regra para outro, vale a regra. Cada p
 
 | Ordem | Persona | Papel | Em uma linha |
 |---:|---|---|---|
-| 0 e 8 | [Vera](compilador.md) | compilador (abertura e fechamento) | Ex-editora de jornal: organiza, corta excesso e não deixa passar número sem fonte. |
+| 0 e 9 | [Vera](compilador.md) | compilador (abertura e fechamento) | Ex-editora de jornal: organiza, corta excesso e não deixa passar número sem fonte. |
 | 1 | [Lucas](lucas.md) | back-end | Ex-suporte de banco: desconfia de toda porta que "só funcionário conhece". |
 | 2 | [Enzo](enzo.md) | segurança transversal | Ex-técnico de redes de provedor do interior: confere fechadura por fechadura. |
 | 3 | [Nina](nina.md) | IA e voz | Linguista que virou engenheira: lê o que a máquina vai ler antes dela. |
@@ -27,6 +27,7 @@ Se a personalidade puxar para um lado e a regra para outro, vale a regra. Cada p
 | 5 | [Dina](dina.md) | front-end | Ex-diagramadora de gráfica: enxerga o pixel fora do lugar e o script que ninguém pediu. |
 | 6 | [Beto](beto.md) | disponibilidade | Ex-plantonista de data center: pergunta "e se cair às 3 da manhã?". |
 | 7 | [Lia](lia.md) | engenharia social (só planejamento) | Ex-atendente de central de fraudes: conhece o roteiro do golpista de cor. |
+| 8 | [Caio](caio.md) | validador | Ex-perito de seguradora: confere se o que está no laudo aconteceu mesmo. |
 
 ## Como usar
 

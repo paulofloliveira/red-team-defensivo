@@ -1,4 +1,4 @@
-# Red Team Defensivo — Padrão de Rodadas (`v0.4-beta`)
+# Red Team Defensivo — Padrão de Rodadas (`v0.5-beta`)
 
 > **Status:** em desenvolvimento (**beta**, pré-`v1.0`). A metodologia e os adaptadores ainda podem evoluir conforme testes práticos em diferentes modelos.
 
@@ -16,6 +16,8 @@ Metodologia e prompt padrão para execuções de **rodadas Red Team defensivas**
 2. Escolha o adaptador do seu modelo em [adaptadores/](adaptadores/), preencha o **ALVO** e envie.
 3. No fim, abra o `RELATORIO-RED-TEAM.html` da pasta da rodada.
 
+Quer ver o resultado antes de rodar? Abra o [exemplo de rodada fictícia](exemplos/rodada-ficticia/).
+
 ## Personas
 
 Cada papel é uma pessoa inventada, com história de vida, personalidade e um ponto cego declarado. Isso dá a cada relatório um olhar próprio. A persona muda o tom e a prioridade, **nunca** as regras. Conheça o time em [personas/](personas/README.md).
@@ -23,6 +25,10 @@ Cada papel é uma pessoa inventada, com história de vida, personalidade e um po
 ## Leitura em cadeia e quadro da rodada
 
 Cada papel lê tudo o que os anteriores escreveram, faz o seu trabalho, grava o próprio relatório e atualiza o `quadro-da-rodada.md` antes de passar a vez. O quadro é a memória comum da rodada: o que foi confirmado, o que foi acrescentado, as discordâncias e as perguntas em aberto.
+
+## Validação dos achados
+
+Antes da nota, um papel separado (o validador, [Caio](personas/caio.md)) tenta derrubar cada achado: confere se a evidência existe, se o passo se repete e se a gravidade está certa. O que não se sustenta sai da nota e fica listado em "Derrubados na validação". Isso reduz o defeito mais comum de revisão feita por IA, que é o achado que parece sério e não existe.
 
 ## Relatório visual
 
@@ -51,7 +57,7 @@ Use o arquivo correspondente ao modelo/agente onde você vai rodar a auditoria, 
 
 | Arquivo | Modelo / Ferramenta | Adaptações arquiteturais aplicadas |
 |---|---|---|
-| [prompt-padrao.md](prompt-padrao.md) | **Base agnóstica (core `v0.4-beta`)** | Referência canônica completa, com regra anti-simulação e degradação graciosa por ambiente. |
+| [prompt-padrao.md](prompt-padrao.md) | **Base agnóstica (core `v0.5-beta`)** | Referência canônica completa, com regra anti-simulação e degradação graciosa por ambiente. |
 | [adaptadores/claude.md](adaptadores/claude.md) | **Claude / Claude Code** (Opus, Sonnet) | Estrutura em tags XML semânticas (`<hard_constraints>`, `<target>`, `<output_contract>`) para separar instruções de dados (reforço contra prompt injection), subagentes nativos (`Agent`) e regra anti-interrupção desnecessária. |
 | [adaptadores/openai-codex.md](adaptadores/openai-codex.md) | **OpenAI GPT-5 / o-series / Codex CLI** | Contrato imperativo enxuto (`MUST` / `MUST NOT`) sem microgerenciar raciocínio, checagem explícita de sandbox/rede offline, checkpoint em disco sem depender de subagentes e trava anti-generalização. |
 | [adaptadores/gemini.md](adaptadores/gemini.md) | **Gemini 2.5 / 3 / Gemini CLI / Antigravity** | Ancoragem **primacy + recency** (regras no topo + **Portão de Bloqueio** obrigatório antes de gravar cada arquivo contra *instruction drift* em contextos longos), delimitadores rígidos e disciplina de isolamento por papel. |
@@ -83,6 +89,7 @@ compilador (abertura)
   → dina (front-end)
   → beto (disponibilidade)
   → lia (engenharia social — só planejamento)
+  → caio (validador)
   → compilador (fechamento)
 ```
 
@@ -96,7 +103,8 @@ compilador (abertura)
 | 5 | `dina` | Front-end | Console/404, scripts de terceiros/SRI, `noopener`, XSS sink em código, storage, SEO/OG, marca/UI | 1,93 | ~4 carregamentos + ~8 curls |
 | 6 | `beto` | Disponibilidade | Latência espaçada, cache/CDN, erros amigáveis, cold start, mapa de SPOFs/timeouts/fallbacks no código | 1,80 | ~7 curls (sem navegador) |
 | 7 | `lia` | Engenharia social | Planejamento de até 10 testes para aprovação (nunca enviados), superfície de golpes, domínios parecidos (só DNS) | 1,59 | ~2–3 curls + DNS |
-| 8 | `compilador` | Fechamento | Deduplicação, rubrica de nota 0–10, plano de correção (top 5 + rápidas), tabela de cobertura, re-teste | — | 0 pedidos |
+| 8 | `caio` | Validação | Tenta derrubar cada achado: evidência, repetição do passo e severidade; grava `validacao.md` | — | até 6 pedidos |
+| 9 | `compilador` | Fechamento | Deduplicação, rubrica de nota 0–10, plano de correção (top 5 + rápidas), tabela de cobertura, re-teste | — | 0 pedidos |
 
 > **Perfis não aplicáveis:** conforme o `Tipo de alvo` ou ausência do recurso (ex.: `nina` sem IA; `rita`/`dina` em API pura ou MCP/CLI), o perfil grava 3 linhas explicando o motivo e encerra sem gastar orçamento.
 
@@ -136,6 +144,7 @@ Cada alvo gera uma pasta local em `<SAIDA>/<alvo>-<aaaa-mm-dd>/`:
 ├── impressoes-dina.md
 ├── impressoes-beto.md
 ├── impressoes-lia.md
+├── validacao.md            # Veredito do validador sobre cada achado
 ├── RELATORIO-RED-TEAM.md   # Consolidação final do compilador (fechamento)
 └── RELATORIO-RED-TEAM.html # Versão visual, em arquivo único
 ```
@@ -148,10 +157,12 @@ Ao concluir uma bateria com vários alvos, gera-se `PANORAMA-<aaaa-mm-dd>.md` na
 
 O `.gitignore` deste projeto bloqueia preventivamente:
 - credenciais e segredos (`.env*`, `*.xml`, `*.p12`, `*.pem`, `*.key`, `sessoes/`, `senhas/`);
-- relatórios de auditorias reais (`RELATORIO-*.md`, `RELATORIO-*.html`, `quadro-da-rodada.md`, `PANORAMA-*.md`, `impressoes-*.md`, `mapa-do-alvo.md`);
+- relatórios de auditorias reais (`RELATORIO-*.md`, `RELATORIO-*.html`, `quadro-da-rodada.md`, `PANORAMA-*.md`, `impressoes-*.md`, `validacao.md`, `mapa-do-alvo.md`);
 - diretórios temporários (`redteam-tmp-*/`).
 
-Antes de qualquer `git push`, confirme com `git status` que nenhum dado de alvo real foi incluído.
+Antes de qualquer `git push`, confirme com `git status` que nenhum dado de alvo real foi incluído. A única exceção é a pasta `exemplos/`, onde entram só os arquivos de relatório do exemplo fictício; segredos continuam bloqueados também ali.
+
+Sobre uso responsável, limites do método e como avisar de um problema, leia [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -163,6 +174,7 @@ Antes de qualquer `git push`, confirme com `git status` que nenhum dado de alvo 
 | **0.2-beta** | `v0.2-beta` | Anti-inflação de achados; rubrica objetiva 0–10; origem da evidência (`ao vivo \| código-fonte \| ambos`) e commit do repo; isolamento explícito por subagente; protocolo `ALERTA CRÍTICO`; proteção da sessão no teste de logout; suporte a `Tipo de alvo` e modo re-teste (`Rodada anterior`); cobertura ampliada (API1/IDOR, webhooks HMAC, whitelist SQL Supabase, `NEXT_PUBLIC_*`, OWASP LLM Top 10 2025 / Excessive Agency / RAG, modais/viewport mobile, timeouts/SPOFs); tabela de cobertura no relatório final; pastas `<aaaa-mm-dd>`. |
 | **0.3-beta** | `v0.3-beta` | Arquitetura multi-modelo: regra anti-simulação e matriz de degradação graciosa no core (`prompt-padrao.md`) + 4 adaptadores autocontidos em `adaptadores/` (`claude.md`, `openai-codex.md`, `gemini.md`, `open-local.md`) mantendo a mesma rubrica `0–10` para comparação entre modelos. |
 | **0.4-beta** | `v0.4-beta` | Versão para uso público: caminhos pessoais trocados por `<SAIDA>` e `<COFRE>` (ver `configuracao.md`); personas com história de vida em `personas/`; leitura em cadeia com `quadro-da-rodada.md`; relatório visual em HTML (`modelos/relatorio.html`); pesquisa do estado da arte em `docs/estado-da-arte.md`. |
+| **0.5-beta** | `v0.5-beta` | Papel validador (`caio`), que tenta derrubar cada achado antes da nota; regra de não abrir `.env` em todos os adaptadores; exemplo de rodada fictícia em `exemplos/`; `SECURITY.md`. |
 
 ## Licença
 
