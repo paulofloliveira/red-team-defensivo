@@ -71,13 +71,13 @@ Nenhum problema crítico foi confirmado. Foram seis achados: um alto, três méd
 
 ## 4. Divergências e leitura mais sólida
 
-- `LUC-2` (rota `/admin` responde sem login): o Lucas registrou como alta, não confirmado; o Enzo desconfiou que era só a casca do site. O validador repetiu o passo e derrubou. Leitura mais sólida: não há exposição.
+- `LUC-2` (rota `/admin` responde sem login): o Lucas registrou como alta, não confirmado; o Enzo desconfiou que era só a casca do site. O validador repetiu o passo, releu o código e derrubou. Leitura mais sólida: não há exposição.
 
 ## 5. Derrubados na validação
 
 | ID | Título | Motivo |
 |---|---|---|
-| LUC-2 | Rota /admin responde sem login | A página devolvida é a casca do site, igual à página inicial; a rota de dados do painel respondeu 401 sem sessão. |
+| LUC-2 | Rota /admin responde sem login | A página devolvida é a casca do site, igual à página inicial; no código, a rota de dados do painel confere a sessão antes de responder. |
 
 ## 6. Plano de correção
 

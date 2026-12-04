@@ -37,5 +37,5 @@ Blocos omitidos neste exemplo. Achados acrescentados: `RIT-1`, `DIN-1`, `BET-1`.
 ## Caio (validador)
 
 - **Conferi:** 7 achados. 6 mantidos, 1 derrubado (`LUC-2`). Detalhe em `validacao.md`.
-- **Resposta ao Lucas e ao Enzo:** repeti o passo do `LUC-2`. A página abre, mas é a casca do site; as rotas de dados do painel respondem "não autorizado" sem sessão. Não há exposição.
+- **Resposta ao Lucas e ao Enzo:** repeti o passo do `LUC-2` e reli o código. A página abre, mas é a casca do site; no código, a rota de dados do painel confere a sessão antes de responder. Não há exposição.
 - **Para a Vera:** `LUC-2` não entra na tabela nem na nota. Sem rebaixamentos.

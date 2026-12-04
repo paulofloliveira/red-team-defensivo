@@ -157,10 +157,10 @@ Ao concluir uma bateria com vários alvos, gera-se `PANORAMA-<aaaa-mm-dd>.md` na
 
 O `.gitignore` deste projeto bloqueia preventivamente:
 - credenciais e segredos (`.env*`, `*.xml`, `*.p12`, `*.pem`, `*.key`, `sessoes/`, `senhas/`);
-- relatórios de auditorias reais (`RELATORIO-*.md`, `RELATORIO-*.html`, `quadro-da-rodada.md`, `PANORAMA-*.md`, `impressoes-*.md`, `mapa-do-alvo.md`);
+- relatórios de auditorias reais (`RELATORIO-*.md`, `RELATORIO-*.html`, `quadro-da-rodada.md`, `PANORAMA-*.md`, `impressoes-*.md`, `validacao.md`, `mapa-do-alvo.md`);
 - diretórios temporários (`redteam-tmp-*/`).
 
-Antes de qualquer `git push`, confirme com `git status` que nenhum dado de alvo real foi incluído. A única exceção ao bloqueio é a pasta `exemplos/`, que só pode ter conteúdo fictício.
+Antes de qualquer `git push`, confirme com `git status` que nenhum dado de alvo real foi incluído. A única exceção é a pasta `exemplos/`, onde entram só os arquivos de relatório do exemplo fictício; segredos continuam bloqueados também ali.
 
 Sobre uso responsável, limites do método e como avisar de um problema, leia [SECURITY.md](SECURITY.md).
 
