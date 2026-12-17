@@ -2,6 +2,15 @@
 
 Entradas novas no topo. Nunca apagar nem reescrever entrada antiga.
 
+## 17/12/2026 16:27 · OpenCode (DeepSeek V4.1 Flash) · branch `fix/revisao-compreensiva`
+
+- **Pedido:** revisão compreensiva do repositório na `main` e início das correções.
+- **Achados (11, todos procedem):** `adaptadores/claude.md` colidia com `CLAUDE.md` em sistema de arquivos sem distinção de maiúsculas; selo "Média" do HTML com contraste 3,64:1 (WCAG 1.4.3); instrução do `enzo` pedia acessar `/.env` sem proibir ler o corpo; rubrica de "não confirmados" ambígua ("não descontam integralmente" × "risco pendente"); README ainda dizia `v0.4-beta`; adaptadores divergentes (fallback, linha do `caio` no orçamento, login `-`/splash, pasta do Gemini); `.gitignore` não pegava `.envrc` nem JSON de credenciais; data do HTML (2026-12-03) diferente do exemplo (2026-01-15); falta de regra de prompt injection para relatórios/quadro dos colegas; tabelas sem `caption`/`scope` e títulos `h3` soltos no HTML; tags `v0.1`–`v0.3` citadas mas ausentes.
+- **O que mudou:** `adaptadores/claude.md` renomeado para `claude-code.md` (com README); `--media` do tema claro/impressão para `#8a5a12` (5,91:1); checagem de `/.env`/`*.map` só pelo status HTTP nos 5 prompts; rubrica fixa desconto `0` para não confirmados em README, núcleo e 4 adaptadores; fallback por ambiente no adaptador Claude; linhas do `caio` no orçamento e nota de login nos adaptadores; `.gitignore` com `.env*`, `.envrc`, `.netrc`, `.npmrc`, `id_rsa*`, `service-account*.json`, `credentials*.json`; data do HTML corrigida; relatórios/quadro dos colegas tratados como dado nos 5 prompts; `caption`/`scope="col"`, `.sr-only` e `h2` "Pontos fortes e lacunas" no modelo HTML; nota sobre tags no README.
+- **Conferido:** contraste calculado (5,91:1); `git check-ignore` bloqueia `.envrc`, `.netrc`, `.npmrc`, `id_rsa`, JSON de credenciais e mantém as exceções de `exemplos/`; busca por `claude.md` sem referências; números e datas do exemplo batem; estrutura HTML sem JS e com hierarquia de títulos corrigida.
+- **Não conferido:** HTML aberto num navegador ou impresso; nenhuma rodada real rodada com os prompts alterados.
+- **Pendente:** revisão cruzada pelo Codex e merge do branch.
+
 ## 03/12/2026 22:35 · Claude Fable 5.2 (Anthropic) · branch `claude/antes-de-publicar`
 
 - **Pedido:** tratar a primeira rodada da revisão do ChatGPT Codex no PR 1 deste repositório.

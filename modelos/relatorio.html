@@ -15,7 +15,7 @@
 <style>
   :root{
     --fundo:#f6f5f1; --papel:#ffffff; --tinta:#1d2530; --suave:#5b6675; --linha:#e3e0d8;
-    --destaque:#9b2c2c; --critica:#7f1d1d; --alta:#c2410c; --media:#b7791f; --baixa:#2f6f8f; --info:#6b7280; --ok:#2f7d4f;
+    --destaque:#9b2c2c; --critica:#7f1d1d; --alta:#c2410c; --media:#8a5a12; --baixa:#2f6f8f; --info:#6b7280; --ok:#2f7d4f;
     --raio:14px; --sombra:0 1px 2px rgba(20,25,35,.06),0 8px 24px rgba(20,25,35,.06);
   }
   @media (prefers-color-scheme:dark){
@@ -68,9 +68,10 @@
   .pessoa h3{margin-bottom:2px} .pessoa small{color:var(--suave);display:block;margin-bottom:8px}
   .pessoa p{font-size:14px;margin:0}
   .rodape{margin-top:48px;color:var(--suave);font-size:13px;text-align:center}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   @media (max-width:760px){.capa{grid-template-columns:1fr;justify-items:start}.g5{grid-template-columns:repeat(2,1fr)}.g2,.g4{grid-template-columns:1fr}
     .achado dl{grid-template-columns:1fr}.achado dt{padding-top:8px}ol.plano li{grid-template-columns:32px 1fr}}
-  @media print{:root{--fundo:#fff;--papel:#fff;--tinta:#1d2530;--suave:#5b6675;--linha:#e3e0d8;--destaque:#9b2c2c;--critica:#7f1d1d;--alta:#c2410c;--media:#b7791f;--baixa:#2f6f8f;--info:#6b7280;--ok:#2f7d4f;--sombra:none}
+  @media print{:root{--fundo:#fff;--papel:#fff;--tinta:#1d2530;--suave:#5b6675;--linha:#e3e0d8;--destaque:#9b2c2c;--critica:#7f1d1d;--alta:#c2410c;--media:#8a5a12;--baixa:#2f6f8f;--info:#6b7280;--ok:#2f7d4f;--sombra:none}
     .selo{color:#fff}body{background:#fff}.pagina{padding:0}.cartao,.capa{box-shadow:none;border:1px solid #ddd;break-inside:avoid}h2{break-after:avoid}}
 </style>
 </head>
@@ -83,7 +84,7 @@
       <p class="olho">Red Team Defensivo · somente leitura</p>
       <h1>exemplo.com.br</h1>
       <div class="meta">
-        <span><b>Data:</b> 2026-12-03</span>
+        <span><b>Data:</b> 2026-01-15</span>
         <span><b>Tipo:</b> web-app</span>
         <span><b>Modelo:</b> nome do modelo usado</span>
         <span><b>Área logada:</b> não vista</span>
@@ -114,7 +115,8 @@
   <h2>Todos os achados</h2>
   <div class="cartao tabela">
     <table>
-      <thead><tr><th>ID</th><th>Achado</th><th>Gravidade</th><th>Situação</th><th>Origem</th><th>Quem achou</th><th>Esforço</th></tr></thead>
+      <caption class="sr-only">Achados confirmados da rodada</caption>
+      <thead><tr><th scope="col">ID</th><th scope="col">Achado</th><th scope="col">Gravidade</th><th scope="col">Situação</th><th scope="col">Origem</th><th scope="col">Quem achou</th><th scope="col">Esforço</th></tr></thead>
       <tbody>
         <tr><td class="id">LUC-1</td><td>Consulta de pedidos devolve campos que a tela não usa</td><td><span class="selo alta">Alta</span></td><td>confirmado</td><td>ambos</td><td>Lucas · Enzo e Lia concordam</td><td>médio</td></tr>
         <tr><td class="id">ENZ-1</td><td>Falta a política de segurança de conteúdo (CSP)</td><td><span class="selo media">Média</span></td><td>confirmado</td><td>ao vivo</td><td>Enzo · Dina concorda</td><td>pequeno</td></tr>
@@ -193,7 +195,8 @@
   <!-- Achados que o validador derrubou: não entram na tabela nem na nota. Sem nenhum, escreva "Nenhum achado foi derrubado." -->
   <div class="cartao tabela">
     <table>
-      <thead><tr><th>ID</th><th>Título</th><th>Motivo</th></tr></thead>
+      <caption class="sr-only">Achados derrubados na validação</caption>
+      <thead><tr><th scope="col">ID</th><th scope="col">Título</th><th scope="col">Motivo</th></tr></thead>
       <tbody>
         <tr><td class="id">LUC-2</td><td>Rota /admin responde sem login</td><td>A página devolvida é a casca do site, igual à página inicial; no código, a rota de dados do painel confere a sessão antes de responder.</td></tr>
       </tbody>
@@ -209,7 +212,8 @@
     </ol>
   </div>
 
-  <div class="grade g2" style="margin-top:16px">
+  <h2>Pontos fortes e lacunas</h2>
+  <div class="grade g2">
     <section class="cartao">
       <h3 style="margin-bottom:12px">Pontos fortes</h3>
       <ul class="limpa"><li>Conexão segura com redirecionamento correto.</li><li>Nenhum arquivo sensível exposto.</li><li>Página de erro amigável, sem detalhe técnico.</li></ul>

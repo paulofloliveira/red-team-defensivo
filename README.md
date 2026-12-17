@@ -53,12 +53,12 @@ Veja [docs/estado-da-arte.md](docs/estado-da-arte.md): um resumo, com fontes, de
 ## Como usar
 
 ### Opção 1 — Escolher o adaptador da arquitetura do modelo (recomendado)
-Use o arquivo correspondente ao modelo/agente onde você vai rodar a auditoria, preencha a seção **ALVO** e envie. Todos seguem exatamente a mesma metodologia (`v0.4-beta`), os mesmos perfis e a mesma rubrica `0–10` — permitindo inclusive **comparar relatórios entre modelos** sobre o mesmo alvo.
+Use o arquivo correspondente ao modelo/agente onde você vai rodar a auditoria, preencha a seção **ALVO** e envie. Todos seguem exatamente a mesma metodologia (`v0.5-beta`), os mesmos perfis e a mesma rubrica `0–10` — permitindo inclusive **comparar relatórios entre modelos** sobre o mesmo alvo.
 
 | Arquivo | Modelo / Ferramenta | Adaptações arquiteturais aplicadas |
 |---|---|---|
 | [prompt-padrao.md](prompt-padrao.md) | **Base agnóstica (core `v0.5-beta`)** | Referência canônica completa, com regra anti-simulação e degradação graciosa por ambiente. |
-| [adaptadores/claude.md](adaptadores/claude.md) | **Claude / Claude Code** (Opus, Sonnet) | Estrutura em tags XML semânticas (`<hard_constraints>`, `<target>`, `<output_contract>`) para separar instruções de dados (reforço contra prompt injection), subagentes nativos (`Agent`) e regra anti-interrupção desnecessária. |
+| [adaptadores/claude-code.md](adaptadores/claude-code.md) | **Claude / Claude Code** (Opus, Sonnet) | Estrutura em tags XML semânticas (`<hard_constraints>`, `<target>`, `<output_contract>`) para separar instruções de dados (reforço contra prompt injection), subagentes nativos (`Agent`) e regra anti-interrupção desnecessária. |
 | [adaptadores/openai-codex.md](adaptadores/openai-codex.md) | **OpenAI GPT-5 / o-series / Codex CLI** | Contrato imperativo enxuto (`MUST` / `MUST NOT`) sem microgerenciar raciocínio, checagem explícita de sandbox/rede offline, checkpoint em disco sem depender de subagentes e trava anti-generalização. |
 | [adaptadores/gemini.md](adaptadores/gemini.md) | **Gemini 2.5 / 3 / Gemini CLI / Antigravity** | Ancoragem **primacy + recency** (regras no topo + **Portão de Bloqueio** obrigatório antes de gravar cada arquivo contra *instruction drift* em contextos longos), delimitadores rígidos e disciplina de isolamento por papel. |
 | [adaptadores/open-local.md](adaptadores/open-local.md) | **GLM (ZCode), DeepSeek, Qwen, Cline, Roo, OpenCode** | Execução determinística numerada (**Passo 0 → Passo 9**), tabela de fallback por capacidade de ferramenta e exemplo concreto (*few-shot* mínimo) de achado no formato exato. |
@@ -122,7 +122,7 @@ Para garantir comparabilidade entre alvos e acompanhar a evolução entre rodada
   - Baixa: `−0,15`
   - Informativa: `0`
 - **Limites:** piso `0,0`; **teto `5,5`** enquanto existir qualquer achado crítico confirmado.
-- **Não confirmados:** não descontam integralmente da nota, mas aparecem destacados como **risco pendente** com instruções seguras de validação para o dono.
+- **Não confirmados:** não descontam da nota (desconto `0`), mas aparecem destacados como **risco pendente** com instruções seguras de validação para o dono.
 
 ---
 
@@ -172,9 +172,11 @@ Sobre uso responsável, limites do método e como avisar de um problema, leia [S
 |---|---|---|
 | **0.1-beta** | `v0.1-beta` | Rascunho inicial do prompt genérico de rodada Red Team defensiva com 7 perfis e compilador de abertura/fechamento. |
 | **0.2-beta** | `v0.2-beta` | Anti-inflação de achados; rubrica objetiva 0–10; origem da evidência (`ao vivo \| código-fonte \| ambos`) e commit do repo; isolamento explícito por subagente; protocolo `ALERTA CRÍTICO`; proteção da sessão no teste de logout; suporte a `Tipo de alvo` e modo re-teste (`Rodada anterior`); cobertura ampliada (API1/IDOR, webhooks HMAC, whitelist SQL Supabase, `NEXT_PUBLIC_*`, OWASP LLM Top 10 2025 / Excessive Agency / RAG, modais/viewport mobile, timeouts/SPOFs); tabela de cobertura no relatório final; pastas `<aaaa-mm-dd>`. |
-| **0.3-beta** | `v0.3-beta` | Arquitetura multi-modelo: regra anti-simulação e matriz de degradação graciosa no core (`prompt-padrao.md`) + 4 adaptadores autocontidos em `adaptadores/` (`claude.md`, `openai-codex.md`, `gemini.md`, `open-local.md`) mantendo a mesma rubrica `0–10` para comparação entre modelos. |
+| **0.3-beta** | `v0.3-beta` | Arquitetura multi-modelo: regra anti-simulação e matriz de degradação graciosa no core (`prompt-padrao.md`) + 4 adaptadores autocontidos em `adaptadores/` (`claude-code.md`, `openai-codex.md`, `gemini.md`, `open-local.md`) mantendo a mesma rubrica `0–10` para comparação entre modelos. |
 | **0.4-beta** | `v0.4-beta` | Versão para uso público: caminhos pessoais trocados por `<SAIDA>` e `<COFRE>` (ver `configuracao.md`); personas com história de vida em `personas/`; leitura em cadeia com `quadro-da-rodada.md`; relatório visual em HTML (`modelos/relatorio.html`); pesquisa do estado da arte em `docs/estado-da-arte.md`. |
 | **0.5-beta** | `v0.5-beta` | Papel validador (`caio`), que tenta derrubar cada achado antes da nota; regra de não abrir `.env` em todos os adaptadores; exemplo de rodada fictícia em `exemplos/`; `SECURITY.md`. |
+
+> As tags `v0.1-beta` a `v0.3-beta` são do histórico anterior ao recomeço deste repositório; aqui existem apenas as tags `v0.4-beta` e `v0.5-beta`.
 
 ## Licença
 
