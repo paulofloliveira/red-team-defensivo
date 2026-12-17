@@ -2,6 +2,15 @@
 
 Entradas novas no topo. Nunca apagar nem reescrever entrada antiga.
 
+## 17/12/2026 16:48 · OpenCode (DeepSeek V4.1 Flash) · branch `fix/revisao-compreensiva`
+
+- **Pedido:** continuar as correções (segunda passada).
+- **Achados (2, ambos procedem):** o link do relato de Moiz em `docs/estado-da-arte.md:30` retornava 404 e não há cópia no Internet Archive; a seção de segurança do README não listava os novos padrões do `.gitignore`.
+- **O que mudou:** o link morto virou observação datada; a lista de padrões bloqueados no README foi atualizada; ajuste de parênteses na rubrica do adaptador Claude.
+- **Conferido:** 13 dos 14 links externos de `docs/estado-da-arte.md` responderam 200; todos os links locais dos `.md` existem; `git diff --check` sem erros.
+- **Não conferido:** HTML aberto num navegador; nenhuma rodada real.
+- **Pendente:** revisão cruzada pelo Codex, push e merge do branch.
+
 ## 17/12/2026 16:27 · OpenCode (DeepSeek V4.1 Flash) · branch `fix/revisao-compreensiva`
 
 - **Pedido:** revisão compreensiva do repositório na `main` e início das correções.

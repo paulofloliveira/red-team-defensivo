@@ -156,7 +156,7 @@ Ao concluir uma bateria com vários alvos, gera-se `PANORAMA-<aaaa-mm-dd>.md` na
 ## Segurança do repositório
 
 O `.gitignore` deste projeto bloqueia preventivamente:
-- credenciais e segredos (`.env*`, `*.xml`, `*.p12`, `*.pem`, `*.key`, `sessoes/`, `senhas/`);
+- credenciais e segredos (`.env*`, `.envrc`, `.netrc`, `.npmrc`, `id_rsa*`, `*.p12`, `*.pem`, `*.key`, `*.xml`, `service-account*.json`, `credentials*.json`, `sessoes/`, `senhas/`);
 - relatórios de auditorias reais (`RELATORIO-*.md`, `RELATORIO-*.html`, `quadro-da-rodada.md`, `PANORAMA-*.md`, `impressoes-*.md`, `validacao.md`, `mapa-do-alvo.md`);
 - diretórios temporários (`redteam-tmp-*/`).
 

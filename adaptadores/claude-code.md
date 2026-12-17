@@ -183,7 +183,7 @@ Regras de cadeia:
   1. Resumo executivo (≤10 linhas) + nota 0–10 pela rubrica (base `10`;
      confirmados deduplicados: crítica `−2,5`, alta `−1,2`, média `−0,5`,
      baixa `−0,15`; piso `0`; teto `5,5` se houver crítica confirmada; não
-     confirmados = risco pendente (desconto `0`)).
+     confirmados = risco pendente, desconto `0`).
   2. Tabela consolidada (ID, título, severidade, confiança, status, origem,
      quem achou, quem concordou, esforço).
   3. Detalhados por severidade (unindo duplicados).
