@@ -2,6 +2,15 @@
 
 Entradas novas no topo. Nunca apagar nem reescrever entrada antiga.
 
+## 17/12/2026 16:54 · OpenCode (DeepSeek V4.1 Flash) · branch `fix/revisao-compreensiva`
+
+- **Pedido:** tratar a rodada 1 da revisão do ChatGPT Codex no PR 2.
+- **Achados (2, ambos procedem):** (1) alerta crítico automático só por HTTP 200 em `/.env`/`*.map` gerava falso positivo (casca de SPA ou source map público); (2) nos adaptadores OpenAI, Gemini e Open Local a restrição "só status HTTP, sem ler o corpo" valia para toda a lista, tirando a leitura de `/robots.txt`, `/.well-known/security.txt` e listagem de diretório.
+- **O que mudou:** a checagem 200 em `/.env`/`*.map` passa a registrar `não confirmado` e pedir confirmação segura ao dono, com `ALERTA CRÍTICO` só para segredo real confirmado sem ler o corpo; a restrição de corpo ficou limitada a `/.env` e `*.map` nos 5 prompts, mantendo a leitura normal dos demais itens.
+- **Conferido:** teste de consistência local (fora do repositório) falhou no HEAD anterior (8/20) e passou após a correção (20/20); `git diff --check` sem erros.
+- **Não conferido:** rodada real; revisão seguinte do Codex.
+- **Pendente:** nova rodada do Codex, push e merge.
+
 ## 17/12/2026 16:48 · OpenCode (DeepSeek V4.1 Flash) · branch `fix/revisao-compreensiva`
 
 - **Pedido:** continuar as correções (segunda passada).
