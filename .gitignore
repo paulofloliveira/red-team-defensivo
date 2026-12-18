@@ -1,7 +1,14 @@
 # Segredos, credenciais e sessões (NUNCA commitar)
 .env
+.env*
 .env.*
+.envrc
 *.env
+.netrc
+.npmrc
+id_rsa*
+service-account*.json
+credentials*.json
 *.xml
 *.p12
 *.pfx

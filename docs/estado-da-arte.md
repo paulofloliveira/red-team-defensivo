@@ -27,7 +27,7 @@ A pesquisa é recente (2025 e 2026, parte ainda sem revisão por pares) e não t
 
 - **Quadro compartilhado funciona melhor que passar só o último resultado.** Um estudo com seis agentes de avaliação de risco propõe um contexto único que cresce ao longo do trabalho, para que os agentes do fim aproveitem o que os do começo concluíram ([arXiv 2603.20131](https://arxiv.org/html/2603.20131)).
 - **Revisão com contexto limpo ganha da revisão na mesma conversa,** e rodadas a mais pioram a qualidade ([arXiv 2604.19049](https://arxiv.org/html/2604.19049v1)).
-- **IA é boa na triagem e fraca na confirmação.** Um relato de prática com nove agentes coloca um validador depois dos revisores por esse motivo ([relato de Moiz](https://moizxsec.github.io/writeups/bedrock-multi-agent-security-pipeline), texto de blog).
+- **IA é boa na triagem e fraca na confirmação.** Um relato de prática com nove agentes colocava um validador depois dos revisores por esse motivo (relato de Moiz, texto de blog; o link original saiu do ar e retornou 404 em 17/12/2026, sem cópia no Internet Archive).
 - **Dividir em etapas deixa a revisão mais fácil de inspecionar,** mas não garante mais acertos ([tese de Chalmers](https://odr.chalmers.se/bitstreams/ac776cf6-64ab-429a-aa7b-e0231e6db933/download)).
 - **Agente que lê texto de outro agente pode ser enganado por ele** ([arXiv 2505.23847](https://arxiv.org/html/2505.23847v3)).
 
